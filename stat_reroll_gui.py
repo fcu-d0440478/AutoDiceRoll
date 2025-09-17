@@ -56,14 +56,15 @@ stop_hotkey = "F12"  # 預設中斷熱鍵
 
 def register_hotkey(key="F12"):
     global stop_hotkey
-    stop_hotkey = key
+    previous_hotkey = stop_hotkey
 
     try:
         # 先解除舊的熱鍵（若存在）
-        keyboard.remove_hotkey(stop_hotkey)
+        keyboard.remove_hotkey(previous_hotkey)
     except KeyError:
         pass  # 如果沒有舊的熱鍵，忽略錯誤
 
+    stop_hotkey = key
     keyboard.add_hotkey(stop_hotkey, stop_reroll)
     print(f"⏹️ 已綁定熱鍵 [{stop_hotkey}] 作為骰點中斷")
 
